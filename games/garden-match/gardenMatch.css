@@ -1,0 +1,51 @@
+.garden-screen{min-height:100vh;min-height:100dvh;position:relative;background:linear-gradient(#f6f2dce8,#e4efdee8),url(../../assets/village.jpg) center/cover fixed}
+.garden-top{display:flex;align-items:center;justify-content:space-between;gap:.35rem;padding:.6rem clamp(.55rem,3vw,2rem)}
+.garden-top .actions{position:static;flex-wrap:wrap;justify-content:flex-end}
+.garden-main{width:min(96%,36rem);margin:auto;text-align:center;padding:0 0 1rem}
+.garden-main h1{font-size:clamp(1.85rem,5vw,3.1rem);color:var(--green);line-height:1.1}
+.garden-level{margin:.3rem 0 .55rem;font-size:.95rem}
+.garden-stats{display:flex;justify-content:center;flex-wrap:wrap;gap:.45rem 1rem;margin:.45rem 0 .65rem}
+.garden-stats span{border-radius:999px;background:#fff8e8;padding:.38rem .75rem}
+.garden-stats strong{color:var(--green);font-variant-numeric:tabular-nums}
+.garden-board{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(2px,1vw,7px);margin:auto;width:min(100%,66vh,510px);width:min(100%,66dvh,510px);padding:clamp(5px,1.5vw,12px);border-radius:18px;background:#667a58;border:2px solid #536b4f;box-shadow:0 7px 18px #30473140;overflow:clip}
+.garden-cell{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:1;padding:0;border:2px solid transparent;border-radius:clamp(5px,1.5vw,12px);background:#fff8e7;touch-action:manipulation}
+.garden-cell[aria-pressed=true]{border-color:#945962;background:#ffebed;z-index:2}
+.garden-cell:focus-visible{outline-offset:-2px;z-index:3}
+.garden-cell[aria-disabled=true]{cursor:default}
+.weed-patch{border-color:#6b8253;background:repeating-linear-gradient(135deg,#c0d6a2 0 6px,#b4cc96 6px 10px)}
+.weed-mark{position:absolute;right:2px;bottom:0;color:#3d5c34;font-size:clamp(.65rem,2vw,.85rem);pointer-events:none}
+.crop{display:block;width:82%;height:82%;pointer-events:none;transition:transform .16s ease}
+.crop svg{display:block;width:100%;height:100%}
+.garden-cell[aria-pressed=true] .crop{transform:scale(1.13)}
+.shifting{position:relative;z-index:5;animation:garden-swap .155s ease-in-out both}
+.garden-cell:has(.shifting){z-index:2}
+.clearing{animation:garden-clear .21s ease-in both}
+.dropping{animation:garden-fall .22s ease-out both}
+.fresh{animation-name:garden-fresh}
+.weed-clear::after{content:"✦  ✦";position:absolute;inset:0;display:grid;place-items:center;color:#397e3f;font-weight:bold;animation:garden-particles .21s ease-out both;pointer-events:none}
+.garden-hint{min-height:2.7em;max-width:33rem;margin:.65rem auto 0;padding:0 .35rem;font-size:.9rem}
+.garden-result{position:relative;margin:.5rem auto;padding:.8rem 1rem 1rem;width:min(96%,27rem);border-radius:22px;background:var(--cream);box-shadow:0 4px 12px #3d5c3433;animation:garden-reward .42s ease-out both}
+.garden-result p{margin:.35rem 0 .7rem}
+.garden-prize{width:50px;height:50px}
+@keyframes garden-swap{to{transform:translate(var(--dx),var(--dy))}}
+@keyframes garden-clear{to{opacity:0;transform:scale(.4)}}
+@keyframes garden-fall{from{transform:translateY(var(--fall))}}
+@keyframes garden-fresh{from{opacity:.2;transform:translateY(var(--fall)) scale(.83)}85%{transform:scale(1.05)}}
+@keyframes garden-particles{to{opacity:0;transform:translateY(-70%) scale(1.3)}}
+@keyframes garden-reward{from{opacity:0;transform:translateY(5px) scale(.95)}}
+@media(max-width:600px) and (orientation:portrait){.garden-board{width:min(100%,62dvh)}.garden-top .pill{padding:.4rem .58rem;font-size:.88rem}}
+@media(orientation:landscape) and (max-height:500px){.garden-main{width:min(94%,54rem);display:grid;grid-template-columns:minmax(10rem,1fr) auto;align-items:center;column-gap:1rem}.garden-main h1,.garden-level,.garden-stats,.garden-hint,.garden-result{grid-column:1}.garden-board{width:min(67dvh,49vw);grid-area:1/2/6/3}.garden-hint{min-height:0}}
+@media(prefers-reduced-motion:reduce){.garden-screen *,.garden-screen *::after{animation:none!important}}
+.garden-main{position:relative}.garden-result{position:absolute;z-index:10;left:50%;top:47%;transform:translate(-50%,-50%);margin:0;width:min(88%,27rem);animation:garden-reward .42s ease-out both, garden-celebrate 1.4s ease-out .15s both}
+@keyframes garden-celebrate{0%,100%{box-shadow:0 4px 12px #3d5c3433}35%{box-shadow:0 0 0 9px #c5e1a566,0 0 28px #f3d58a99}}
+.homestead-panel{overflow:hidden;background:#fff8e8;border-radius:24px;box-shadow:0 8px 30px #294d4650;max-width:42rem}
+.homestead-scene{position:relative;min-height:18rem;background:linear-gradient(#dcebd033,#b8d59622),url(../../assets/home.jpg) center 52%/cover;overflow:hidden}
+.homestead-scene::before{content:"";position:absolute;inset:0 0 43%;background:linear-gradient(145deg,#fff7d366,transparent 55%)}
+.homestead-field{position:absolute;left:7%;right:5%;bottom:7%;height:48%;border:5px solid #78965b;border-radius:38% 38% 17% 17%;background:linear-gradient(165deg,#a57b4dcc,#c59b6688);box-shadow:0 5px 14px #4c392633}
+.crop-row{position:absolute;font-size:1.35rem;letter-spacing:.35rem;color:#5e984e;white-space:nowrap}.crop-row-one{left:16%;top:18%}.crop-row-two{left:24%;bottom:17%}
+.weed-clump{position:absolute;color:#38653a;font-size:2rem;text-shadow:0 2px #d3e6a7;animation:weed-sway 2.2s ease-in-out infinite alternate}.weed-one{left:12%;bottom:28%}.weed-two{left:53%;top:10%;animation-delay:.3s}.weed-three{right:13%;bottom:15%;animation-delay:.6s}
+.farm-tool{position:absolute;color:#79563c;font-size:2.2rem;filter:drop-shadow(0 2px 1px #4c392640)}.hoe{right:8%;top:-28%;transform:rotate(28deg)}.basket{right:17%;bottom:-14%;font-size:3rem}
+@keyframes weed-sway{to{transform:rotate(8deg) translateY(-2px)}}
+.field-cleared .homestead-field{background:linear-gradient(165deg,#b9975b44,#d5b67a55)}
+.homestead-copy{padding:1rem 1.2rem 1.25rem;text-align:center}.homestead-copy h2{margin:.1rem 0 .45rem;color:var(--green)}.homestead-copy p{margin:.35rem auto .8rem;max-width:35rem}.field-status{color:#4e7d4b;font-weight:600}.homestead-copy .primary{margin-right:.5rem}.journal-entry{margin:.7rem 0;padding:.75rem 1rem;border-radius:16px;background:#f1ecd2;text-align:left}.journal-entry h3{margin:.1rem 0 .4rem;color:var(--green)}.journal-entry p{margin:.35rem 0}.journal-hint{color:#4e7d4b;font-weight:600}
+.result-poem{margin:.6rem 0;padding:.55rem .7rem;border-radius:14px;background:#f1ecd2;text-align:left}.result-poem h3{margin:.05rem 0 .25rem;color:var(--green)}.result-poem p{margin:.22rem 0;font-size:.88rem}\r\n.homestead-panel{max-width:min(94vw,62rem);background:linear-gradient(180deg,#fff8e8f2,#f7edcfef);border:0;box-shadow:0 14px 40px #294d4650}.homestead-scene{min-height:min(62vh,34rem);background-size:cover;background-position:center}.homestead-field{border:0;border-radius:20% 26% 12% 18%;left:10%;right:7%;bottom:9%;height:45%}.homestead-copy{background:linear-gradient(180deg,#fff8e800,#fff8e8e8);padding:1.1rem 1.5rem 1.4rem}.homestead-copy .primary,.homestead-copy .pill{border-radius:999px}.homestead-panel + *{overflow:visible}\r\n
